@@ -18,7 +18,7 @@
 - **Open questions:** Not recorded as specific questions in the current Specification.
 - **AI use:** AI was used to run the P1 scenarios and check for gaps.
 - **Change request:** None.
-- **Instructor response:** Awaiting approval.
+- **Instructor response:** *jLyst: Approved*
 
 ## Week 5 - November 19, 2026
 
