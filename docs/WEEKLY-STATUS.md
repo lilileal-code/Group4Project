@@ -4,6 +4,23 @@
 
 ---
 
+## Week 7 - December 2, 2026
+
+- **Done:**
+  - **December 2, 2026:** Updated the Plan (`plan.md`) to version 1.2.
+  - **December 2, 2026:** Updated the Data & API Design (`data-api-design.md`) to version 1.1, removing the user entity and login model. Also changed some of the approved fields and sorting mechanisms.
+  - **December 2, 2026:** Updated the Plan's approval details and fully completed the Gap Log in Tasks (`tasks.md`). Included writing down the issues and their fixes.
+- **Next:**
+  - Complete the Week 8 Final Test Build & Sign-off.
+  - Build the AI-assisted application and confirm the interface and functions are as intended.
+  - Record every limitation and simulation within the Build Notes.
+  - Perform the Specifications acceptance tests
+- **Blockers:** None reported.
+- **Open questions:** Not recorded as specific questions in the current Specification.
+- **AI use:** AI was used to do the re-run and check for any more gaps.
+- **Change request:** None.
+- **Instructor response:** Awaiting response.
+
 ## Week 6 - November 25, 2026
 
 - **Done:**
