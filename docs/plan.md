@@ -1,16 +1,14 @@
-# [BingeBound] — Plan
+# BingeBound — Plan
 
 > **When:** Week 3 (Sections 1–2), Week 4 (Sections 3–4) · **Owner:** Ben Anderson · **Done when:** every item in the SVC Self-Check at the end is true.
 >
-> **Version:** 1.1
+> **Version:** 1.2
 >
-> **Approved on:** ___ **by:** Product Owner: Lilah Leal · Architecture Lead: Austin Hammond · Delivery Lead: Ben Anderson
+> **Approved on:** 2026-12-02 **by:** Product Owner: Lilah Leal · Architecture Lead: Austin Hammond · Delivery Lead: Ben Anderson
 >
 > **Filled-in Example:** `docs/examples/plan-example.md`
 
 The Spec says *what* to build. The Plan says *how*, in what order, and what might go wrong.
-
-Version 1.1 removes the simulated user picker and any login. Spec R9 and constitution item 1 forbid an account in v1.
 
 ---
 
@@ -24,7 +22,7 @@ BingeBound is a private notepad-style list of movies and shows. The user types e
 
 | ADR | Decision | Req IDs | Alternatives considered | Why this one |
 | ----- | ---------- | --------- | ------------------------- | -------------- |
-| ADR-00 | Vue without a build step, a simulated data layer in `data.js` (browser storage plus sample JSON), GitHub Pages. No database and no auth in the course build. | R1–R15 | React, a real backend now, paid hosting. | Matches the course stack and the free-demo rule. A database would force login or a secret, which R9 forbids. |
+| ADR-00 | Vue without a build step. Scaffold by copying `.claude/skills/collection-template/template-files` into the build folder. Do not run `npm create vue`, Vite, or any command that needs a build. Simulated data layer in `data.js` (browser storage plus sample JSON). GitHub Pages for the Week 8 demo only. No database and no auth in the course build. | R1–R15 | React, `npm create vue`, a real backend now, paid hosting. | Matches the course stack and the free-demo rule. A Vue scaffold needs a build, which T0 forbids. A database would force login or a secret, which R9 forbids. |
 | ADR-01 | No user accounts, no login, and no simulated user picker. One list per browser. Replaced the earlier “simulated user picker” idea. | R1, R8, R9 | Real auth, a user picker, shared household login. | A picker is still a login. The prototype tester asked about an account and continued once told there was none. |
 | ADR-02 | Persist titles in browser storage. Sample titles live in a separate JSON file and are labeled. | R1, R2, R3, R8, R11, R13, R14 | In-memory only, PostgreSQL in the test build. | Reload must keep status (R3). In-memory fails that. A database is out of scope for v1. |
 | ADR-03 | The user types every title. No streaming API, catalog API, or scraper. | R2, R12 | TMDB, Netflix import. | Constitution item 2. Keeps the demo free of keys. |
