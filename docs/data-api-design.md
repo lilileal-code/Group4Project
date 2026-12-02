@@ -1,10 +1,10 @@
-# [BingeBound] — Data & API Design
+# BingeBound — Data & API Design
 
 > **When:** Week 3 (Sections 0–2), Week 4 (Sections 3–4) · **Owner:** Architecture Lead · **Done when:** every item in the SVC Self-Check at the end is true.
 >
 > **Version:** 1.1
 >
-> **Approved on:** ___ **by:** Architecture Lead Austin Hammond · Product Owner Lilah Leal · Delivery Lead Ben Anderson
+> **Approved on:** 2026-12-02 **by:** Architecture Lead Austin Hammond · Product Owner Lila Leal · Delivery Lead Ben Anderson
 >
 > **Filled-in Example:** `docs/examples/data-api-design-example.md`
 
@@ -102,3 +102,4 @@ No `POST /v1/login`, `GET /v1/me`, or `POST /v1/logout`. Those would violate Spe
 - [x] **Simple** — one noun, Title. Paths are nouns.
 - [x] **Valuable** — every field has a requirement ID. Login fields were cut because no requirement needs them.
 - [x] **Complete** — storage matches the device-only decision. Every P1 data requirement has a field and an endpoint. No FK to invent. ERD is one entity. Normalization is done. No endpoint requires a login.
+
