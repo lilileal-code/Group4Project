@@ -19,7 +19,7 @@
 - **Open questions:** Not recorded as specific questions in the current Specification.
 - **AI use:** AI was used to do the re-run and check for any more gaps.
 - **Change request:** None.
-- **Instructor response:** Awaiting response.
+- **Instructor response:** *jLyst: Approved*
 
 ## Week 6 - November 25, 2026
 
