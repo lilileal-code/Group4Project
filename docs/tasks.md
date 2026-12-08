@@ -4,6 +4,8 @@
 >
 > **Approved on:** ___ **by:** Delivery Lead ___ · Architecture Lead ___ · Product Owner ___
 >
+> **Version:** 1.1
+>
 > **Filled-in Example:** `docs/examples/tasks-example.md`
 
 Tasks break the Plan into small steps you can build and check one at a time.
@@ -48,18 +50,23 @@ Tasks break the Plan into small steps you can build and check one at a time.
 
 | Req ID | Data & API (entity / endpoint) | Plan (ADR / screen #) | Task(s) |
 |--------|--------------------------------|-----------------------|---------|
-| R1 | `User.id`; `Title.id`; `Title.owner_id`; `GET /v1/titles`; `GET /v1/titles/{id}`. **Gap:** No creation-date field is defined to support newest-first ordering. The user ownership and login model also conflicts with the device-only v1 decision. | ADR-01, ADR-02; Screen #1 (data layer), Screen #2 (Home / Watchlist), Screen #4 (Title Details) | T1, T3, T6, T7, T15 |
-| R2 | `Title.title`; `Title.type`; `Title.origin`; `Title.status`; `POST /v1/titles`. **Gap:** The endpoint request does not explicitly include status, and the origin enum uses `American` instead of the Specification's `U.S.`. | ADR-03, ADR-04; Screen #1 (data layer), Screen #3 (Add Title form) | T1, T4, T6, T15 |
-| R3 | `Title.status`; `PATCH /v1/titles/{id}`. **Gap:** Data & API Design defines only `To watch`, `Watching`, and `Finished`, not the five required Specification values. | ADR-02; Screen #1 (data layer), Screen #4 (Title Details) | T1, T8, T15 |
-| R4 | `Title.status`; `Title.type`; `Title.origin`; `GET /v1/titles` with search and filter parameters. **Gap:** The endpoint supports filtering, but its documented status and origin values do not fully match the Specification. | ADR-05; Screen #2 (Home / Watchlist), Screen #5 (Search and filter controls) | T9, T15 |
-| R5 | `Title.title`; `GET /v1/titles` with search text. | ADR-05; Screen #5 (Search and filter controls) | T10, T15 |
-| R6 | `Title.title` (required and non-blank); `POST /v1/titles`. | Screen #3 (Add Title form) | T4, T5, T6, T15 |
-| R7 | `GET /v1/titles` returns an empty array when no titles match. **Gap:** The endpoint does not define the required user-facing message or clear-filters action. | ADR-05; Screen #5 (Search and filter controls) | T11, T15 |
-| R8 | `User.is_demo`; `GET /v1/demo/titles`; `GET /v1/demo/titles/{id}`. | ADR-06; Screen #1 (data layer), Screen #2 (Home / Watchlist), Screen #6 (Phone layout and public demo) | T2, T3, T14, T15 |
-| R9 | No entity or endpoint required; this is a hosting and public-access requirement. | ADR-00, ADR-06; Screen #2 (Home / Watchlist), Screen #6 (Phone layout and public demo) | T2, T14, T15 |
-| R10 | No entity or endpoint required; this is a responsive layout requirement. | Screen #6 (Phone layout and public demo) | T13, T15 |
-| R11 | `Title.id`; `DELETE /v1/titles/{id}`. | Screen #7 (Delete title functionality) | T16, T20 |
-| R12 | No entity or endpoint required; the requirement prohibits streaming and catalog API calls. | ADR-03; Screen #3 (Add Title form) | T4, T12, T15 |
+| R1 | `Title.id`, `Title.created_at`; `GET /v1/titles` (newest first), `GET /v1/titles/{id}`, `POST /v1/titles`. No User entity or `owner_id`; browser storage holds one list per device. | ADR-01, ADR-02; Screens #1, #2, #4 | T1, T3, T6, T7, T15 |
+| R2 | `Title.title`, `Title.type`, `Title.origin`, `Title.status`; `POST /v1/titles` accepts `{ title, type, origin, status, ... }`. Enums: `Movie` / `Series`, `U.S.` / `International`, and the five approved statuses. | ADR-03, ADR-04; Screens #1, #3 | T1, T4, T6, T15 |
+| R3 | `Title.status`; `PATCH /v1/titles/{id}` updates status. Allowed values: `Plan to Watch`, `Watching`, `Completed`, `Dropped`, `On Hold`. | ADR-02, ADR-04; Screens #1, #4 | T1, T8, T15 |
+| R4 | `GET /v1/titles` accepts optional status, type, and origin filters. Status values match R3; type and origin use the enums in R2. | ADR-05; Screens #2, #5 | T9, T15 |
+| R5 | `Title.title`; `GET /v1/titles` accepts optional search text and returns matching titles. | ADR-05; Screen #5 | T10, T15 |
+| R6 | `Title.title` is required and non-blank; `POST /v1/titles` returns `400` with `Type a title to save it.` when blank. | Screen #3 | T4, T5, T6, T15 |
+| R7 | `GET /v1/titles` returns `200 { items: [] }` when no titles match. The screen displays `No titles match. Clear filters.` and provides a clear action. | ADR-05; Screen #5 | T11, T15 |
+| R8 | `GET /v1/demo/titles` returns `{ is_demo: true, label: "Sample titles. Not your personal list.", items: [...] }`. Sample titles are synthetic and separate from the device list. No User or `User.is_demo` entity. | ADR-06; Screens #1, #2, #6 | T2, T3, T14, T15 |
+| R9 | Hosting and access requirement; no login endpoint or authentication entity. Browser storage is device-only; the public demo loads without a login wall on free GitHub Pages. | ADR-00, ADR-01, ADR-02, ADR-06; Screens #2, #6 | T1, T2, T14, T15 |
+| R10 | No data entity or endpoint; responsive layout requirement at 375px with no horizontal scrolling and controls at least 44px high. | Screen #6 | T13, T15 |
+| R11 | `Title.id`; `DELETE /v1/titles/{id}` removes the title. | Screen #7 | T16, T20 |
+| R12 | No catalog or streaming endpoint is used; titles come from manual entry or synthetic sample JSON only. | ADR-03; Screen #3 | T4, T12, T15 |
+| R13 | `Title.note`, `Title.rating` (integer 0–10); `POST /v1/titles` and `PATCH /v1/titles/{id}` save optional values. | ADR-02, ADR-04; Screen #8 | T17, T20 |
+| R14 | `Title.episode_current`, `Title.episode_total`; optional fields used only for `Series`; `POST` and `PATCH /v1/titles` save progress. | ADR-02, ADR-04; Screen #9 | T18, T20 |
+| R15 | `Title.origin` is limited to `U.S.` or `International`; no free-text country field. | ADR-04; Screen #3 | T4, T19, T20 |
+
+**Cross-check result:** The obsolete Week 5 references to `User`, `User.id`, `Title.owner_id`, `User.is_demo`, login endpoints, the `American` origin value, and the three-status model have been removed.
 
 **Result:** All P1 requirements (R1–R10 and R12) have corresponding tasks and are mapped to the relevant Plan decisions or screens. Every task traces to at least one requirement or architecture decision. However, the cross-check identifies unresolved gaps in Data & API Design: the ownership/authentication approach, newest-first ordering field, origin values, and five-status definition do not fully match the Specification and Plan. The Data & API Design document also does not define the user-facing behavior for R7. These conflicts must be reviewed before implementation; they are not silently resolved by this task list.
 

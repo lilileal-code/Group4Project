@@ -4,6 +4,18 @@
 
 ---
 
+## Week 8 - December 9, 2026
+
+- **Done:**
+  - **December 8, 2026:** Updated the Tasks (`tasks.md`) to version 1.1 and removed some conflicting information between the tasks and the other documents.
+- **Next:**
+  - Complete finished Portfolio Submission.
+- **Blockers:** None reported.
+- **Open questions:** Not recorded as specific questions in the current Specification.
+- **AI use:**
+- **Change request:** None.
+- **Instructor response:**
+
 ## Week 7 - December 2, 2026
 
 - **Done:**
