@@ -29,7 +29,16 @@ export default {
       <p v-else-if="watchlistStore.error" role="alert">{{ watchlistStore.error }}</p>
       <ul v-else class="title-list">
         <li v-for="title in displayedTitles" :key="title.id" class="title-card">
-          <article>
+          <router-link
+            v-if="!showingDemo"
+            :to="{ path: '/titles/' + title.id }"
+            class="title-card-link"
+            :aria-label="'Open details for ' + title.title">
+            <h2>{{ title.title }}</h2>
+            <p class="title-meta">{{ title.type }} · {{ title.origin }}</p>
+            <p class="title-status">{{ title.status }}</p>
+          </router-link>
+          <article v-else>
             <h2>{{ title.title }}</h2>
             <p class="title-meta">{{ title.type }} · {{ title.origin }}</p>
             <p class="title-status">{{ title.status }}</p>

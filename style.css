@@ -117,6 +117,10 @@ body {
   gap: 16px;
 }
 
+.detail-actions {
+  margin-bottom: 24px;
+}
+
 .primary-button,
 .secondary-button {
   display: inline-flex;
@@ -186,6 +190,17 @@ body {
   color: #1d441d;
   font-size: 18px;
   font-weight: 700;
+}
+
+.title-card-link {
+  display: block;
+  color: #1d441d;
+  text-decoration: none;
+}
+
+.title-card-link:focus-visible {
+  outline: 2px solid #1d441d;
+  outline-offset: 2px;
 }
 
 .title-meta {

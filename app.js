@@ -1,6 +1,7 @@
 import LandingPageComponent from './components/landing-page-component.js';
 import NavbarComponent from './components/navbar-component.js';
 import AddTitlePageComponent from './components/add-title-page-component.js';
+import TitleDetailPageComponent from './components/title-detail-page-component.js';
 import { getDemoTitles, getTitles } from './data.js';
 
 const routes = [
@@ -11,6 +12,10 @@ const routes = [
   {
     path: '/add',
     component: AddTitlePageComponent,
+  },
+  {
+    path: '/titles/:id',
+    component: TitleDetailPageComponent,
   },
 ];
 
