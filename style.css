@@ -94,6 +94,15 @@ body {
   padding: 8px;
 }
 
+.form-field input[aria-invalid='true'] {
+  border-color: #481a14;
+}
+
+.field-error {
+  margin: 0;
+  color: #481a14;
+}
+
 .form-field input:focus-visible,
 .form-field select:focus-visible,
 .primary-button:focus-visible,
