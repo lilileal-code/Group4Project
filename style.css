@@ -48,6 +48,39 @@ body {
   margin: 0;
 }
 
+.watchlist-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-button {
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 1px solid #1d441d;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d441d;
+  font: inherit;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.filter-button-selected {
+  background: #1d441d;
+  color: #fff;
+}
+
+.filter-button:focus-visible {
+  outline: 2px solid #1d441d;
+  outline-offset: 2px;
+}
+
+.filter-button:hover:not(.filter-button-selected) {
+  background: #a4eac6;
+}
+
 .add-title-page {
   width: min(100%, 420px);
   margin: 0 auto;

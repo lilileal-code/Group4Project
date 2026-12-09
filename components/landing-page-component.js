@@ -2,19 +2,40 @@ export default {
   name: 'landing-page-component',
   setup() {
     const watchlistStore = Vue.inject('watchlistStore');
+    const selectedFilter = Vue.ref('All');
+    const filters = [
+      { label: 'All', status: null },
+      { label: 'To Watch', status: 'Plan to Watch' },
+      { label: 'Watching', status: 'Watching' },
+      { label: 'Completed', status: 'Completed' },
+    ];
+
+    const showingDemo = Vue.computed(
+      () => watchlistStore.savedTitles.length === 0 && watchlistStore.is_demo,
+    );
+
+    const displayedTitles = Vue.computed(() => {
+      const titles = watchlistStore.savedTitles.length
+        ? watchlistStore.savedTitles
+        : watchlistStore.demoItems;
+      const newestFirst = [...titles].sort(
+        (a, b) => b.created_at.localeCompare(a.created_at),
+      );
+      const selected = filters.find((filter) => filter.label === selectedFilter.value);
+
+      if (!selected || selected.status === null) {
+        return newestFirst;
+      }
+
+      return newestFirst.filter((title) => title.status === selected.status);
+    });
 
     return {
       watchlistStore,
-      displayedTitles: Vue.computed(() => {
-        const titles = watchlistStore.savedTitles.length
-          ? watchlistStore.savedTitles
-          : watchlistStore.demoItems;
-
-        return [...titles].sort((a, b) => b.created_at.localeCompare(a.created_at));
-      }),
-      showingDemo: Vue.computed(
-        () => watchlistStore.savedTitles.length === 0 && watchlistStore.is_demo,
-      ),
+      selectedFilter,
+      filters,
+      displayedTitles,
+      showingDemo,
     };
   },
   template: /* html */ `
@@ -22,6 +43,18 @@ export default {
       <div class="watchlist-heading">
         <h1>Watchlist</h1>
         <router-link to="/add" class="primary-button">Add title</router-link>
+      </div>
+      <div class="watchlist-filters" aria-label="Filter watchlist by status">
+        <button
+          v-for="filter in filters"
+          :key="filter.label"
+          type="button"
+          class="filter-button"
+          :class="{ 'filter-button-selected': selectedFilter === filter.label }"
+          :aria-pressed="selectedFilter === filter.label"
+          @click="selectedFilter = filter.label">
+          {{ filter.label }}
+        </button>
       </div>
       <p v-if="showingDemo" class="demo-label">{{ watchlistStore.label }}</p>
 
