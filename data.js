@@ -1,66 +1,166 @@
-// data.js — the simulated backend.
+// data.js — the BingeBound simulated data layer.
 //
-// Every read and write in the app goes through this file.
-// - One function per API endpoint the app uses.
-// - Sample data comes from data/<entity>.json, using the app's field names
-//   exactly as designed.
-// - Changes are saved in the browser (localStorage), so they survive a reload.
-//
-// When you add a real backend, replace the body of each function with a call
-// to it. Nothing else in the app should need to change.
+// All watchlist reads and writes use browser storage. Sample data is
+// intentionally not loaded here; it belongs to the separate demo data layer.
 
-// Change this to your app's name. GitHub Pages sites from the same account
-// share browser storage, so each app needs its own prefix.
-const APP_ID = 'web-app-starter';
+const APP_ID = 'bingebound';
+const TITLES_KEY = `${APP_ID}:titles`;
 
-// Read an entity's rows: saved changes first, otherwise the sample JSON file.
-async function loadEntity(entity) {
+const TYPES = ['Movie', 'Series'];
+const ORIGINS = ['U.S.', 'International'];
+const STATUSES = ['Plan to Watch', 'Watching', 'Completed', 'Dropped', 'On Hold'];
+
+function loadTitles() {
+  const saved = localStorage.getItem(TITLES_KEY);
+  if (!saved) {
+    return [];
+  }
+
   try {
-    const saved = localStorage.getItem(`${APP_ID}:${entity}`);
-    if (saved) {
-      return JSON.parse(saved);
-    }
+    const titles = JSON.parse(saved);
+    return Array.isArray(titles) ? titles : [];
   } catch (error) {
-    // Storage unavailable or corrupted: fall back to the sample data.
+    return [];
+  }
+}
+
+function saveTitles(titles) {
+  localStorage.setItem(TITLES_KEY, JSON.stringify(titles));
+}
+
+function createId() {
+  if (globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function') {
+    return globalThis.crypto.randomUUID();
+  }
+  return `title-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function validateTitleFields(fields) {
+  const title = typeof fields.title === 'string' ? fields.title.trim() : '';
+  if (!title) {
+    throw new Error('Type a title to save it.');
+  }
+  if (fields.type !== undefined && !TYPES.includes(fields.type)) {
+    throw new Error('Invalid title type.');
+  }
+  if (fields.origin !== undefined && !ORIGINS.includes(fields.origin)) {
+    throw new Error('Invalid title origin.');
+  }
+  if (fields.status !== undefined && !STATUSES.includes(fields.status)) {
+    throw new Error('Invalid title status.');
+  }
+  if (fields.rating !== undefined && fields.rating !== null &&
+      (!Number.isInteger(fields.rating) || fields.rating < 0 || fields.rating > 10)) {
+    throw new Error('Rating must be from 0 to 10.');
+  }
+  return title;
+}
+
+// GET /v1/titles
+export async function getTitles(options = {}) {
+  let titles = loadTitles();
+
+  if (options.status !== undefined) {
+    if (!STATUSES.includes(options.status)) {
+      throw new Error('Invalid title status.');
+    }
+    titles = titles.filter((title) => title.status === options.status);
+  }
+  if (options.type !== undefined) {
+    if (!TYPES.includes(options.type)) {
+      throw new Error('Invalid title type.');
+    }
+    titles = titles.filter((title) => title.type === options.type);
+  }
+  if (options.origin !== undefined) {
+    if (!ORIGINS.includes(options.origin)) {
+      throw new Error('Invalid title origin.');
+    }
+    titles = titles.filter((title) => title.origin === options.origin);
+  }
+  if (typeof options.search === 'string' && options.search.trim()) {
+    const search = options.search.trim().toLowerCase();
+    titles = titles.filter((title) => title.title.toLowerCase().includes(search));
   }
 
-  const response = await fetch(`data/${entity}.json`);
-  if (!response.ok) {
-    throw new Error(`Could not load data/${entity}.json`);
+  return [...titles].sort((a, b) => b.created_at.localeCompare(a.created_at));
+}
+
+// GET /v1/titles/{id}
+export async function getTitle(id) {
+  return loadTitles().find((title) => title.id === id) || null;
+}
+
+// POST /v1/titles
+export async function createTitle(fields) {
+  const title = validateTitleFields(fields);
+
+  if (!TYPES.includes(fields.type)) {
+    throw new Error('Invalid title type.');
   }
-  return response.json();
-}
-
-// Save an entity's rows to the browser.
-function saveEntity(entity, rows) {
-  localStorage.setItem(`${APP_ID}:${entity}`, JSON.stringify(rows));
-}
-
-// GET /v1/items
-export async function getItems() {
-  return loadEntity('items');
-}
-
-// GET /v1/items/{id} — returns null when not found (404).
-export async function getItem(id) {
-  const items = await loadEntity('items');
-  return items.find((item) => item.id === id) || null;
-}
-
-// POST /v1/items — an example of saving a change.
-// Throws an Error when required fields are missing (400).
-export async function createItem(fields) {
-  if (!fields.name) {
-    throw new Error('Name is required.');
+  if (!ORIGINS.includes(fields.origin)) {
+    throw new Error('Invalid title origin.');
   }
-  const items = await loadEntity('items');
-  const item = { id: crypto.randomUUID(), ...fields };
-  items.push(item);
-  saveEntity('items', items);
-  return item;
+
+  const saved = loadTitles();
+  const created = {
+    id: createId(),
+    title,
+    type: fields.type,
+    origin: fields.origin,
+    status: fields.status || 'Plan to Watch',
+    created_at: new Date().toISOString(),
+  };
+
+  if (fields.note !== undefined) created.note = fields.note;
+  if (fields.rating !== undefined) created.rating = fields.rating;
+  if (fields.episode_current !== undefined) created.episode_current = fields.episode_current;
+  if (fields.episode_total !== undefined) created.episode_total = fields.episode_total;
+
+  saved.push(created);
+  saveTitles(saved);
+  return created;
 }
 
-// Clear all saved changes and go back to the sample data.
+// PATCH /v1/titles/{id}
+export async function updateTitle(id, fields) {
+  if (fields.status !== undefined && !STATUSES.includes(fields.status)) {
+    throw new Error('Invalid title status.');
+  }
+  if (fields.rating !== undefined && fields.rating !== null &&
+      (!Number.isInteger(fields.rating) || fields.rating < 0 || fields.rating > 10)) {
+    throw new Error('Rating must be from 0 to 10.');
+  }
+
+  const titles = loadTitles();
+  const index = titles.findIndex((title) => title.id === id);
+  if (index === -1) {
+    return null;
+  }
+
+  const allowedFields = ['status', 'note', 'rating', 'episode_current', 'episode_total'];
+  const changes = Object.fromEntries(
+    Object.entries(fields).filter(([field]) => allowedFields.includes(field)),
+  );
+  titles[index] = { ...titles[index], ...changes };
+  saveTitles(titles);
+  return titles[index];
+}
+
+// DELETE /v1/titles/{id}
+export async function deleteTitle(id) {
+  const titles = loadTitles();
+  const index = titles.findIndex((title) => title.id === id);
+  if (index === -1) {
+    return false;
+  }
+
+  titles.splice(index, 1);
+  saveTitles(titles);
+  return true;
+}
+
+// Clear saved watchlist changes.
 export function resetData() {
   Object.keys(localStorage)
     .filter((key) => key.startsWith(`${APP_ID}:`))
