@@ -137,6 +137,12 @@ body {
   padding: 8px 16px;
 }
 
+.primary-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .secondary-button {
   border: 1px solid #1d441d;
   background: #fff;

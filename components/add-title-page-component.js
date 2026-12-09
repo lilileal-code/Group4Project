@@ -1,6 +1,10 @@
+import { createTitle, getTitles } from '../data.js';
+
 export default {
   name: 'add-title-page-component',
   setup() {
+    const router = VueRouter.useRouter();
+    const watchlistStore = Vue.inject('watchlistStore');
     const form = Vue.reactive({
       title: '',
       type: 'Movie',
@@ -8,11 +12,35 @@ export default {
       status: 'Plan to Watch',
     });
     const titleError = Vue.ref('');
+    const isSaving = Vue.ref(false);
 
     function validateTitle() {
       titleError.value = form.title.trim()
         ? ''
         : 'Type a title to save it.';
+    }
+
+    async function saveTitle() {
+      validateTitle();
+      if (titleError.value) {
+        return;
+      }
+
+      isSaving.value = true;
+      try {
+        await createTitle({
+          title: form.title,
+          type: form.type,
+          origin: form.origin,
+          status: form.status,
+        });
+        watchlistStore.savedTitles = await getTitles();
+        await router.push('/');
+      } catch (error) {
+        titleError.value = error.message;
+      } finally {
+        isSaving.value = false;
+      }
     }
 
     function clearTitleError() {
@@ -24,7 +52,9 @@ export default {
     return {
       form,
       titleError,
+      isSaving,
       validateTitle,
+      saveTitle,
       clearTitleError,
     };
   },
@@ -32,7 +62,7 @@ export default {
     <section class="add-title-page">
       <h1>Add Title</h1>
 
-      <form class="title-form" aria-label="Add title" @submit.prevent="validateTitle">
+      <form class="title-form" aria-label="Add title" @submit.prevent="saveTitle">
         <div class="form-field">
           <label for="title">Title</label>
           <input
@@ -75,7 +105,9 @@ export default {
         </div>
 
         <div class="form-actions">
-          <button type="submit" class="primary-button">Save</button>
+          <button type="submit" class="primary-button" :disabled="isSaving">
+            {{ isSaving ? 'Saving...' : 'Save' }}
+          </button>
           <router-link to="/" class="secondary-button">Cancel</router-link>
         </div>
       </form>
