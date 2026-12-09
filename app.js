@@ -1,26 +1,11 @@
 import LandingPageComponent from './components/landing-page-component.js';
-import AboutPageComponent from './components/about-page-component.js';
 import NavbarComponent from './components/navbar-component.js';
-import CollectionPageComponent from './components/collection-page-component.js';
-import ItemDetailPageComponent from './components/item-detail-page-component.js';
-import { getItems } from './data.js';
+import { getDemoTitles } from './data.js';
 
 const routes = [
   {
     path: '/',
     component: LandingPageComponent,
-  },
-  {
-    path: '/about',
-    component: AboutPageComponent,
-  },
-  {
-    path: '/items',
-    component: CollectionPageComponent,
-  },
-  {
-    path: '/items/:id',
-    component: ItemDetailPageComponent,
   },
 ];
 
@@ -31,26 +16,29 @@ const router = VueRouter.createRouter({
 
 const app = Vue.createApp({
   setup() {
-    const itemsStore = Vue.reactive({
+    const demoStore = Vue.reactive({
       items: [],
+      is_demo: false,
+      label: '',
       isLoading: true,
       error: '',
     });
 
-    getItems()
-      .then((items) => {
-        itemsStore.items = items;
-        itemsStore.error = '';
+    getDemoTitles()
+      .then((demo) => {
+        demoStore.items = demo.items;
+        demoStore.is_demo = demo.is_demo;
+        demoStore.label = demo.label;
+        demoStore.error = '';
       })
-      .catch(() => {
-        itemsStore.error = 'There was a problem loading data.';
-        itemsStore.items = [];
+      .catch((error) => {
+        demoStore.error = error.message;
       })
       .finally(() => {
-        itemsStore.isLoading = false;
+        demoStore.isLoading = false;
       });
 
-    Vue.provide('itemsStore', itemsStore);
+    Vue.provide('demoStore', demoStore);
 
     return {};
   },

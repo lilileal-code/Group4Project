@@ -1,14 +1,29 @@
 // data.js — the BingeBound simulated data layer.
 //
-// All watchlist reads and writes use browser storage. Sample data is
-// intentionally not loaded here; it belongs to the separate demo data layer.
+// Watchlist reads and writes use browser storage. Demo titles are fetched
+// from a separate JSON file and are never added to the personal watchlist.
 
 const APP_ID = 'bingebound';
 const TITLES_KEY = `${APP_ID}:titles`;
+const DEMO_LABEL = 'Sample titles. Not your personal list.';
 
 const TYPES = ['Movie', 'Series'];
 const ORIGINS = ['U.S.', 'International'];
 const STATUSES = ['Plan to Watch', 'Watching', 'Completed', 'Dropped', 'On Hold'];
+
+// GET /v1/demo/titles
+export async function getDemoTitles() {
+  const response = await fetch(new URL('./data/demo-titles.json', import.meta.url));
+  if (!response.ok) {
+    throw new Error('Could not load sample titles.');
+  }
+
+  return {
+    is_demo: true,
+    label: DEMO_LABEL,
+    items: await response.json(),
+  };
+}
 
 function loadTitles() {
   const saved = localStorage.getItem(TITLES_KEY);
