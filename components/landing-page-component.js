@@ -3,6 +3,7 @@ export default {
   setup() {
     const watchlistStore = Vue.inject('watchlistStore');
     const selectedFilter = Vue.ref('All');
+    const searchQuery = Vue.ref('');
     const filters = [
       { label: 'All', status: null },
       { label: 'To Watch', status: 'Plan to Watch' },
@@ -18,21 +19,31 @@ export default {
       const titles = watchlistStore.savedTitles.length
         ? watchlistStore.savedTitles
         : watchlistStore.demoItems;
-      const newestFirst = [...titles].sort(
+      let filteredTitles = [...titles].sort(
         (a, b) => b.created_at.localeCompare(a.created_at),
       );
       const selected = filters.find((filter) => filter.label === selectedFilter.value);
 
-      if (!selected || selected.status === null) {
-        return newestFirst;
+      if (selected && selected.status !== null) {
+        filteredTitles = filteredTitles.filter(
+          (title) => title.status === selected.status,
+        );
       }
 
-      return newestFirst.filter((title) => title.status === selected.status);
+      const query = searchQuery.value.trim().toLowerCase();
+      if (query) {
+        filteredTitles = filteredTitles.filter((title) =>
+          title.title.toLowerCase().includes(query),
+        );
+      }
+
+      return filteredTitles;
     });
 
     return {
       watchlistStore,
       selectedFilter,
+      searchQuery,
       filters,
       displayedTitles,
       showingDemo,
@@ -43,6 +54,15 @@ export default {
       <div class="watchlist-heading">
         <h1>Watchlist</h1>
         <router-link to="/add" class="primary-button">Add title</router-link>
+      </div>
+      <div class="form-field watchlist-search">
+        <label for="watchlist-search">Search titles here</label>
+        <input
+          id="watchlist-search"
+          v-model="searchQuery"
+          type="search"
+          placeholder="Search titles here"
+          autocomplete="off" />
       </div>
       <div class="watchlist-filters" aria-label="Filter watchlist by status">
         <button

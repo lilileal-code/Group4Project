@@ -48,6 +48,10 @@ body {
   margin: 0;
 }
 
+.watchlist-search {
+  margin-bottom: 16px;
+}
+
 .watchlist-filters {
   display: flex;
   flex-wrap: wrap;
