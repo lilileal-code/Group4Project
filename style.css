@@ -117,6 +117,16 @@ body {
   gap: 16px;
 }
 
+.status-actions {
+  grid-template-columns: 1fr;
+  margin-top: 16px;
+}
+
+.status-message {
+  margin: 0;
+  color: #1d441d;
+}
+
 .detail-actions {
   margin-bottom: 24px;
 }
