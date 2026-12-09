@@ -213,6 +213,20 @@ body {
   margin: 0 0 24px;
 }
 
+.no-results {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #1d441d;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.no-results p {
+  margin: 0;
+}
+
 .title-list {
   display: grid;
   gap: 16px;

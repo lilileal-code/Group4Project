@@ -40,6 +40,11 @@ export default {
       return filteredTitles;
     });
 
+    function clearFilters() {
+      searchQuery.value = '';
+      selectedFilter.value = 'All';
+    }
+
     return {
       watchlistStore,
       selectedFilter,
@@ -47,6 +52,7 @@ export default {
       filters,
       displayedTitles,
       showingDemo,
+      clearFilters,
     };
   },
   template: /* html */ `
@@ -80,6 +86,12 @@ export default {
 
       <p v-if="watchlistStore.isLoading" role="status">Loading titles...</p>
       <p v-else-if="watchlistStore.error" role="alert">{{ watchlistStore.error }}</p>
+      <div v-else-if="displayedTitles.length === 0" class="no-results" role="status">
+        <p>No titles match. Clear filters.</p>
+        <button type="button" class="secondary-button" @click="clearFilters">
+          Clear filters
+        </button>
+      </div>
       <ul v-else class="title-list">
         <li v-for="title in displayedTitles" :key="title.id" class="title-card">
           <router-link
