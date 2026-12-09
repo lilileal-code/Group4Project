@@ -19,7 +19,10 @@ export default {
   },
   template: /* html */ `
     <section class="watchlist-page">
-      <h1>Watchlist</h1>
+      <div class="watchlist-heading">
+        <h1>Watchlist</h1>
+        <router-link to="/add" class="primary-button">Add title</router-link>
+      </div>
       <p v-if="showingDemo" class="demo-label">{{ watchlistStore.label }}</p>
 
       <p v-if="watchlistStore.isLoading" role="status">Loading titles...</p>

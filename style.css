@@ -36,6 +36,113 @@ body {
   font-weight: 700;
 }
 
+.watchlist-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.watchlist-heading h1 {
+  margin: 0;
+}
+
+.add-title-page {
+  width: min(100%, 420px);
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.add-title-page h1 {
+  margin: 0 0 24px;
+  color: #1d441d;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.title-form {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #1d441d;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.form-field {
+  display: grid;
+  gap: 8px;
+}
+
+.form-field label,
+.form-field legend {
+  color: #1d441d;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+  border: 1px solid #1d441d;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d441d;
+  font: inherit;
+  padding: 8px;
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.primary-button:focus-visible,
+.secondary-button:focus-visible {
+  outline: 2px solid #1d441d;
+  outline-offset: 2px;
+}
+
+.form-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.primary-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary-button {
+  border: 1px solid #1d441d;
+  background: #1d441d;
+  color: #fff;
+  padding: 8px 16px;
+}
+
+.secondary-button {
+  border: 1px solid #1d441d;
+  background: #fff;
+  color: #1d441d;
+  padding: 8px 16px;
+}
+
+.primary-button:hover {
+  background: #163416;
+}
+
+.secondary-button:hover {
+  background: #a4eac6;
+}
+
 .demo-label {
   margin: 0 0 24px;
 }
