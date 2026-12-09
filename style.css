@@ -1,3 +1,79 @@
+body {
+  background: #e2ebd6;
+  color: #1d441d;
+  font-family: system-ui, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+}
+
+.site-nav {
+  min-height: 56px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #1d441d;
+}
+
+.site-nav a {
+  color: #1d441d;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav a:focus-visible {
+  outline: 2px solid #1d441d;
+  outline-offset: 2px;
+}
+
+.watchlist-page {
+  width: min(100%, 420px);
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.watchlist-page h1 {
+  margin: 0 0 16px;
+  color: #1d441d;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.demo-label {
+  margin: 0 0 24px;
+}
+
+.title-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.title-card {
+  padding: 16px;
+  border: 1px solid #1d441d;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.title-card:hover {
+  background: #f5f8f0;
+}
+
+.title-card h2 {
+  margin: 0 0 16px;
+  color: #1d441d;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.title-meta {
+  margin: 0 0 8px;
+}
+
+.title-status {
+  margin: 0;
+}
+
 .collection-card-image {
   height: 180px;
 }

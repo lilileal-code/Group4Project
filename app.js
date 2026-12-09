@@ -1,6 +1,6 @@
 import LandingPageComponent from './components/landing-page-component.js';
 import NavbarComponent from './components/navbar-component.js';
-import { getDemoTitles } from './data.js';
+import { getDemoTitles, getTitles } from './data.js';
 
 const routes = [
   {
@@ -16,29 +16,31 @@ const router = VueRouter.createRouter({
 
 const app = Vue.createApp({
   setup() {
-    const demoStore = Vue.reactive({
-      items: [],
+    const watchlistStore = Vue.reactive({
+      savedTitles: [],
+      demoItems: [],
       is_demo: false,
       label: '',
       isLoading: true,
       error: '',
     });
 
-    getDemoTitles()
-      .then((demo) => {
-        demoStore.items = demo.items;
-        demoStore.is_demo = demo.is_demo;
-        demoStore.label = demo.label;
-        demoStore.error = '';
+    Promise.all([getTitles(), getDemoTitles()])
+      .then(([savedTitles, demo]) => {
+        watchlistStore.savedTitles = savedTitles;
+        watchlistStore.demoItems = demo.items;
+        watchlistStore.is_demo = demo.is_demo;
+        watchlistStore.label = demo.label;
+        watchlistStore.error = '';
       })
       .catch((error) => {
-        demoStore.error = error.message;
+        watchlistStore.error = error.message;
       })
       .finally(() => {
-        demoStore.isLoading = false;
+        watchlistStore.isLoading = false;
       });
 
-    Vue.provide('demoStore', demoStore);
+    Vue.provide('watchlistStore', watchlistStore);
 
     return {};
   },
