@@ -4,7 +4,7 @@
 >
 > **Version:** 1.1
 >
-> **Approved on:** 2026-12-02 **by:** Architecture Lead Austin Hammond · Product Owner Lila Leal · Delivery Lead Ben Anderson
+> **Approved on:** 12/09/2026 **by:** Architecture Lead: Austin Hammond · Product Owner: Lilah Leal · Delivery Lead: Ben Anderson
 >
 > **Filled-in Example:** `docs/examples/data-api-design-example.md`
 
