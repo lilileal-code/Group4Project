@@ -70,7 +70,7 @@ export default {
           placeholder="Search titles here"
           autocomplete="off" />
       </div>
-      <div class="watchlist-filters" aria-label="Filter watchlist by status">
+      <div class="watchlist-filters" role="group" aria-label="Filter watchlist by status">
         <button
           v-for="filter in filters"
           :key="filter.label"
