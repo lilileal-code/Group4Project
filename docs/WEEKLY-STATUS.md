@@ -8,13 +8,15 @@
 
 - **Done:**
   - **December 8, 2026:** Updated the Tasks (`tasks.md`) to version 1.1 and removed some conflicting information between the tasks and the other documents.
+  - **December 9, 2026:** Updated the Tasks (`tasks.md`) to reflect approval details and include notes from the Week 8 build.
+  - **December 9, 2026:** Updated the approval dates and names on all documents.
 - **Next:**
   - Complete finished Portfolio Submission.
 - **Blockers:** None reported.
 - **Open questions:** Not recorded as specific questions in the current Specification.
-- **AI use:**
+- **AI use:** AI was used to rebuild the tasks to version 1.1 and was also used to do the final build of the project.
 - **Change request:** None.
-- **Instructor response:**
+- **Instructor response:** Awaiting response.
 
 ## Week 7 - December 2, 2026
 
