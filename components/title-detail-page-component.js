@@ -15,6 +15,8 @@ export default {
     const status = Vue.ref('Plan to Watch');
     const note = Vue.ref('');
     const rating = Vue.ref('');
+    const episodeCurrent = Vue.ref(0);
+    const episodeTotal = Vue.ref(0);
 
     async function loadTitle(id) {
       state.isLoading = true;
@@ -29,6 +31,8 @@ export default {
             selectedTitle.value.rating === null
             ? ''
             : selectedTitle.value.rating;
+          episodeCurrent.value = selectedTitle.value.episode_current ?? 0;
+          episodeTotal.value = selectedTitle.value.episode_total ?? 0;
         }
       } catch (error) {
         state.error = error.message;
@@ -60,6 +64,16 @@ export default {
           status: status.value,
           note: note.value.trim() || undefined,
           rating: rating.value === '' ? undefined : rating.value,
+          ...(selectedTitle.value.type === 'Series'
+            ? {
+                episode_current: episodeCurrent.value === ''
+                  ? undefined
+                  : episodeCurrent.value,
+                episode_total: episodeTotal.value === ''
+                  ? undefined
+                  : episodeTotal.value,
+              }
+            : {}),
         });
 
         if (!updatedTitle) {
@@ -74,6 +88,8 @@ export default {
           updatedTitle.rating === null
           ? ''
           : updatedTitle.rating;
+        episodeCurrent.value = updatedTitle.episode_current ?? 0;
+        episodeTotal.value = updatedTitle.episode_total ?? 0;
         watchlistStore.savedTitles = await getTitles();
         state.saveMessage = 'Changes saved.';
       } catch (error) {
@@ -89,6 +105,8 @@ export default {
       status,
       note,
       rating,
+      episodeCurrent,
+      episodeTotal,
       saveTitleChanges,
     };
   },
@@ -144,6 +162,28 @@ export default {
               type="number"
               min="0"
               max="10"
+              step="1"
+              :disabled="state.isSaving" />
+          </div>
+
+          <div v-if="selectedTitle.type === 'Series'" class="form-field">
+            <label for="title-episode-current">Current episode</label>
+            <input
+              id="title-episode-current"
+              v-model.number="episodeCurrent"
+              type="number"
+              min="0"
+              step="1"
+              :disabled="state.isSaving" />
+          </div>
+
+          <div v-if="selectedTitle.type === 'Series'" class="form-field">
+            <label for="title-episode-total">Total episodes</label>
+            <input
+              id="title-episode-total"
+              v-model.number="episodeTotal"
+              type="number"
+              min="0"
               step="1"
               :disabled="state.isSaving" />
           </div>

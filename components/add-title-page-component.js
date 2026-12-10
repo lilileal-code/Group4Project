@@ -12,6 +12,8 @@ export default {
       status: 'Plan to Watch',
       note: '',
       rating: '',
+      episode_current: 0,
+      episode_total: 0,
     });
     const titleError = Vue.ref('');
     const formError = Vue.ref('');
@@ -42,6 +44,14 @@ export default {
         if (note) fields.note = note;
         if (form.rating !== '' && form.rating !== null) {
           fields.rating = form.rating;
+        }
+        if (form.type === 'Series') {
+          if (form.episode_current !== '') {
+            fields.episode_current = form.episode_current;
+          }
+          if (form.episode_total !== '') {
+            fields.episode_total = form.episode_total;
+          }
         }
 
         await createTitle(fields);
@@ -95,6 +105,26 @@ export default {
             <option value="Movie">Movie</option>
             <option value="Series">Series</option>
           </select>
+        </div>
+
+        <div v-if="form.type === 'Series'" class="form-field">
+          <label for="episode-current">Current episode</label>
+          <input
+            id="episode-current"
+            v-model.number="form.episode_current"
+            type="number"
+            min="0"
+            step="1" />
+        </div>
+
+        <div v-if="form.type === 'Series'" class="form-field">
+          <label for="episode-total">Total episodes</label>
+          <input
+            id="episode-total"
+            v-model.number="form.episode_total"
+            type="number"
+            min="0"
+            step="1" />
         </div>
 
         <div class="form-field">
