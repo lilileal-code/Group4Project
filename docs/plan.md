@@ -4,7 +4,7 @@
 >
 > **Version:** 1.2
 >
-> **Approved on:** 2026-12-02 **by:** Product Owner: Lilah Leal · Architecture Lead: Austin Hammond · Delivery Lead: Ben Anderson
+> **Approved on:** 12/09/2026 **by:** Product Owner: Lilah Leal · Architecture Lead: Austin Hammond · Delivery Lead: Ben Anderson
 >
 > **Filled-in Example:** `docs/examples/plan-example.md`
 
