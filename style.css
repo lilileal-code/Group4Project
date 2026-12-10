@@ -265,7 +265,34 @@ body {
   text-decoration: none;
 }
 
+.title-card-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.title-card-row .title-card-link {
+  flex: 1;
+  min-width: 0;
+}
+
 .title-card-link:focus-visible {
+  outline: 2px solid #1d441d;
+  outline-offset: 2px;
+}
+
+.title-delete-button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #481a14;
+  border-radius: 8px;
+  background: #fff;
+  color: #481a14;
+  font: inherit;
+  cursor: pointer;
+}
+
+.title-delete-button:focus-visible {
   outline: 2px solid #1d441d;
   outline-offset: 2px;
 }

@@ -1,9 +1,12 @@
+import { deleteTitle, getTitles } from '../data.js';
+
 export default {
   name: 'landing-page-component',
   setup() {
     const watchlistStore = Vue.inject('watchlistStore');
     const selectedFilter = Vue.ref('All');
     const searchQuery = Vue.ref('');
+    const deleteError = Vue.ref('');
     const filters = [
       { label: 'All', status: null },
       { label: 'To Watch', status: 'Plan to Watch' },
@@ -45,14 +48,30 @@ export default {
       selectedFilter.value = 'All';
     }
 
+    async function deleteWatchlistTitle(id) {
+      deleteError.value = '';
+
+      try {
+        const deleted = await deleteTitle(id);
+        if (!deleted) {
+          throw new Error('Could not delete title.');
+        }
+        watchlistStore.savedTitles = await getTitles();
+      } catch (error) {
+        deleteError.value = error.message;
+      }
+    }
+
     return {
       watchlistStore,
       selectedFilter,
       searchQuery,
+      deleteError,
       filters,
       displayedTitles,
       showingDemo,
       clearFilters,
+      deleteWatchlistTitle,
     };
   },
   template: /* html */ `
@@ -83,6 +102,7 @@ export default {
         </button>
       </div>
       <p v-if="showingDemo" class="demo-label">{{ watchlistStore.label }}</p>
+      <p v-if="deleteError" class="field-error" role="alert">{{ deleteError }}</p>
 
       <p v-if="watchlistStore.isLoading" role="status">Loading titles...</p>
       <p v-else-if="watchlistStore.error" role="alert">{{ watchlistStore.error }}</p>
@@ -94,15 +114,23 @@ export default {
       </div>
       <ul v-else class="title-list">
         <li v-for="title in displayedTitles" :key="title.id" class="title-card">
-          <router-link
-            v-if="!showingDemo"
-            :to="{ path: '/titles/' + title.id }"
-            class="title-card-link"
-            :aria-label="'Open details for ' + title.title">
-            <h2>{{ title.title }}</h2>
-            <p class="title-meta">{{ title.type }} · {{ title.origin }}</p>
-            <p class="title-status">{{ title.status }}</p>
-          </router-link>
+          <div v-if="!showingDemo" class="title-card-row">
+            <router-link
+              :to="{ path: '/titles/' + title.id }"
+              class="title-card-link"
+              :aria-label="'Open details for ' + title.title">
+              <h2>{{ title.title }}</h2>
+              <p class="title-meta">{{ title.type }} · {{ title.origin }}</p>
+              <p class="title-status">{{ title.status }}</p>
+            </router-link>
+            <button
+              type="button"
+              class="title-delete-button"
+              :aria-label="'Delete ' + title.title"
+              @click="deleteWatchlistTitle(title.id)">
+              X
+            </button>
+          </div>
           <article v-else>
             <h2>{{ title.title }}</h2>
             <p class="title-meta">{{ title.type }} · {{ title.origin }}</p>
