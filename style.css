@@ -125,7 +125,8 @@ body {
 }
 
 .form-field input,
-.form-field select {
+.form-field select,
+.form-field textarea {
   width: 100%;
   min-height: 44px;
   box-sizing: border-box;
@@ -135,6 +136,10 @@ body {
   color: #1d441d;
   font: inherit;
   padding: 8px;
+}
+
+.form-field textarea {
+  resize: vertical;
 }
 
 .form-field input[aria-invalid='true'] {
@@ -148,6 +153,7 @@ body {
 
 .form-field input:focus-visible,
 .form-field select:focus-visible,
+.form-field textarea:focus-visible,
 .primary-button:focus-visible,
 .secondary-button:focus-visible {
   outline: 2px solid #1d441d;

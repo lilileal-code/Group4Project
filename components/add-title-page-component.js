@@ -10,8 +10,11 @@ export default {
       type: 'Movie',
       origin: 'U.S.',
       status: 'Plan to Watch',
+      note: '',
+      rating: '',
     });
     const titleError = Vue.ref('');
+    const formError = Vue.ref('');
     const isSaving = Vue.ref(false);
 
     function validateTitle() {
@@ -27,17 +30,25 @@ export default {
       }
 
       isSaving.value = true;
+      formError.value = '';
       try {
-        await createTitle({
+        const fields = {
           title: form.title,
           type: form.type,
           origin: form.origin,
           status: form.status,
-        });
+        };
+        const note = form.note.trim();
+        if (note) fields.note = note;
+        if (form.rating !== '' && form.rating !== null) {
+          fields.rating = form.rating;
+        }
+
+        await createTitle(fields);
         watchlistStore.savedTitles = await getTitles();
         await router.push('/');
       } catch (error) {
-        titleError.value = error.message;
+        formError.value = error.message;
       } finally {
         isSaving.value = false;
       }
@@ -52,6 +63,7 @@ export default {
     return {
       form,
       titleError,
+      formError,
       isSaving,
       validateTitle,
       saveTitle,
@@ -103,6 +115,24 @@ export default {
             <option value="On Hold">On Hold</option>
           </select>
         </div>
+
+        <div class="form-field">
+          <label for="note">Note (optional)</label>
+          <textarea id="note" v-model="form.note" rows="3"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="rating">Rating from 0 to 10 (optional)</label>
+          <input
+            id="rating"
+            v-model.number="form.rating"
+            type="number"
+            min="0"
+            max="10"
+            step="1" />
+        </div>
+
+        <p v-if="formError" class="field-error" role="alert">{{ formError }}</p>
 
         <div class="form-actions">
           <button type="submit" class="primary-button" :disabled="isSaving">

@@ -8,11 +8,13 @@ export default {
     const state = Vue.reactive({
       isLoading: true,
       error: '',
-      statusMessage: '',
+      saveMessage: '',
       isSaving: false,
     });
     const selectedTitle = Vue.ref(null);
     const status = Vue.ref('Plan to Watch');
+    const note = Vue.ref('');
+    const rating = Vue.ref('');
 
     async function loadTitle(id) {
       state.isLoading = true;
@@ -22,6 +24,11 @@ export default {
         selectedTitle.value = await getTitle(id);
         if (selectedTitle.value) {
           status.value = selectedTitle.value.status;
+          note.value = selectedTitle.value.note || '';
+          rating.value = selectedTitle.value.rating === undefined ||
+            selectedTitle.value.rating === null
+            ? ''
+            : selectedTitle.value.rating;
         }
       } catch (error) {
         state.error = error.message;
@@ -39,18 +46,20 @@ export default {
       { immediate: true },
     );
 
-    async function saveStatus() {
+    async function saveTitleChanges() {
       if (!selectedTitle.value) {
         return;
       }
 
       state.isSaving = true;
       state.error = '';
-      state.statusMessage = '';
+      state.saveMessage = '';
 
       try {
         const updatedTitle = await updateTitle(selectedTitle.value.id, {
           status: status.value,
+          note: note.value.trim() || undefined,
+          rating: rating.value === '' ? undefined : rating.value,
         });
 
         if (!updatedTitle) {
@@ -60,8 +69,13 @@ export default {
 
         selectedTitle.value = updatedTitle;
         status.value = updatedTitle.status;
+        note.value = updatedTitle.note || '';
+        rating.value = updatedTitle.rating === undefined ||
+          updatedTitle.rating === null
+          ? ''
+          : updatedTitle.rating;
         watchlistStore.savedTitles = await getTitles();
-        state.statusMessage = 'Status saved.';
+        state.saveMessage = 'Changes saved.';
       } catch (error) {
         state.error = error.message;
       } finally {
@@ -73,7 +87,9 @@ export default {
       state,
       selectedTitle,
       status,
-      saveStatus,
+      note,
+      rating,
+      saveTitleChanges,
     };
   },
   template: /* html */ `
@@ -83,15 +99,24 @@ export default {
       </div>
 
       <p v-if="state.isLoading" role="status">Loading title details...</p>
-      <p v-else-if="state.error" class="field-error" role="alert">{{ state.error }}</p>
+      <p v-else-if="!selectedTitle && state.error" class="field-error" role="alert">
+        {{ state.error }}
+      </p>
 
       <article v-else-if="selectedTitle" class="title-form">
         <h1>{{ selectedTitle.title }}</h1>
+        <p v-if="state.error" class="field-error" role="alert">{{ state.error }}</p>
         <p class="title-meta"><strong>Type:</strong> {{ selectedTitle.type }}</p>
         <p class="title-meta"><strong>Origin:</strong> {{ selectedTitle.origin }}</p>
         <p class="title-status"><strong>Status:</strong> {{ selectedTitle.status }}</p>
+        <p v-if="selectedTitle.note" class="title-meta">
+          <strong>Note:</strong> {{ selectedTitle.note }}
+        </p>
+        <p v-if="selectedTitle.rating !== undefined && selectedTitle.rating !== null" class="title-meta">
+          <strong>Rating:</strong> {{ selectedTitle.rating }} / 10
+        </p>
 
-        <form aria-label="Edit title status" @submit.prevent="saveStatus">
+        <form aria-label="Edit title details" @submit.prevent="saveTitleChanges">
           <div class="form-field">
             <label for="title-status">Status</label>
             <select
@@ -106,6 +131,23 @@ export default {
             </select>
           </div>
 
+          <div class="form-field">
+            <label for="title-note">Note (optional)</label>
+            <textarea id="title-note" v-model="note" rows="3" :disabled="state.isSaving"></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="title-rating">Rating from 0 to 10 (optional)</label>
+            <input
+              id="title-rating"
+              v-model.number="rating"
+              type="number"
+              min="0"
+              max="10"
+              step="1"
+              :disabled="state.isSaving" />
+          </div>
+
           <div class="form-actions status-actions">
             <button type="submit" class="primary-button" :disabled="state.isSaving">
               {{ state.isSaving ? 'Saving...' : 'Save' }}
@@ -113,8 +155,8 @@ export default {
           </div>
         </form>
 
-        <p v-if="state.statusMessage" class="status-message" role="status">
-          {{ state.statusMessage }}
+        <p v-if="state.saveMessage" class="status-message" role="status">
+          {{ state.saveMessage }}
         </p>
       </article>
 
