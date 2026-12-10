@@ -4,7 +4,7 @@
 >
 > **Version:** 1.0
 >
-> **Approved on:** 29 October 2026 **by:** Product Owner: Lilah leal · Architecture Lead: Austin Hammond · Delivery Lead: Ben Anderson
+> **Approved on:** 12/09/2026 **by:** Product Owner: Lilah Leal · Architecture Lead: Austin Hammond · Delivery Lead: Ben Anderson
 >
 > **Filled-in Example:** `docs/examples/specification-example.md`
 
@@ -47,7 +47,9 @@ The Spec is the source of truth for *what* you're building. Write it so a teamma
 
 **In scope:** *(What this version will do.)*
 - A private list of titles the user typed
-- Fields: title, type (movie or series), language or origin (U.S. / international), status (Plan to watch / Watching / Completed / On Hold / Dropped), optional note, episode tracker and rating bar (only when series and watching, or completed, are selected together).
+- Fields: title, type (movie or series), language or origin (U.S. / international), status (Plan to watch / Watching / Completed / On Hold / Dropped), optional notes, episode tracker and rating bar.
+- If type is Series, show episode progress as current / total, any status. If type is Movie, hide those fields.
+- Optional note and a rating from 0 to 10 on any title, Movie or Series, any status
 - Add a title, open it, change status, delete it
 - Filter or search the list by title, type, origin, or status
 - Sample data so the instructor can use the demo without signing in, clearly labeled as demo data
