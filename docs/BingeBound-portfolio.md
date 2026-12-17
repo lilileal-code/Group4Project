@@ -1,5 +1,7 @@
 # BingeBound
 
+**Portfolio Video:** https://drive.google.com/file/d/1Pd_glA1jpAqxiblmesVmMHKbos2Su5V_/view?usp=sharing 
+
 **Team:** Lilah Leal, Product Owner · Austin Hammond, Architecture Lead · Ben Anderson, Delivery Lead
 
 **Repo:** https://github.com/lilileal-code/Group4Project
