@@ -16,7 +16,7 @@
 - **Open questions:** Not recorded as specific questions in the current Specification.
 - **AI use:** AI was used to rebuild the tasks to version 1.1 and was also used to do the final build of the project.
 - **Change request:** None.
-- **Instructor response:** Awaiting response.
+- **Instructor response:** Approved.
 
 ## Week 7 - December 2, 2026
 
